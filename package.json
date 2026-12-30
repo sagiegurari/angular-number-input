@@ -7,13 +7,13 @@
     "email": "sagiegurari@gmail.com"
   },
   "license": "Apache-2.0",
-  "homepage": "http://github.com/sagiegurari/angular-number-input",
+  "homepage": "https://github.com/sagiegurari/angular-number-input",
   "repository": {
     "type": "git",
-    "url": "http://github.com/sagiegurari/angular-number-input.git"
+    "url": "https://github.com/sagiegurari/angular-number-input.git"
   },
   "bugs": {
-    "url": "http://github.com/sagiegurari/angular-number-input/issues"
+    "url": "https://github.com/sagiegurari/angular-number-input/issues"
   },
   "keywords": [
     "AngularJS",
@@ -22,41 +22,49 @@
     "validation"
   ],
   "main": "angular-number-input.js",
-  "directories": {
-    "test": "test/spec",
-    "example": "example"
-  },
   "scripts": {
     "clean": "rm -Rf ./.nyc_output ./coverage",
-    "format": "js-beautify --config ./.jsbeautifyrc --file ./*.js ./test/**/*.js",
-    "lint-js": "eslint ./*.js ./test/**/*.js",
-    "lint-css": "stylelint --allow-empty-input ./docs/**/*.css",
+    "format": "eslint --fix angular-number-input.js test docs/example/example.js",
+    "lint-js": "eslint angular-number-input.js test docs/example/example.js",
+    "lint-css": "stylelint \"docs/**/*.css\"",
     "lint": "npm run lint-js && npm run lint-css",
-    "jstest": "karma start --single-run",
-    "docs": "jsdoc2md ./angular-number-input.js > ./docs/api.md",
-    "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run jstest",
-    "postpublish": "git fetch && git pull"
-  },
-  "dependencies": {
-    "angular": "^1"
+    "test": "playwright test --config .config/playwright.config.js",
+    "format:check": "eslint angular-number-input.js test docs/example/example.js",
+    "pack:check": "npm pack --dry-run"
   },
   "devDependencies": {
-    "angular-mocks": "^1",
-    "big.js": "^6",
-    "chai": "^4",
-    "eslint": "^8",
-    "jquery": "^3",
-    "js-beautify": "^1",
-    "jsdoc-to-markdown": "^8",
-    "karma": "^6",
-    "karma-chrome-launcher": "^3",
-    "karma-coverage": "^2",
-    "karma-mocha": "^2",
-    "karma-sinon-chai": "^2",
-    "mocha": "^10",
-    "sinon": "^14",
-    "sinon-chai": "^3",
-    "stylelint": "^13",
-    "stylelint-config-standard": "^22"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "angular": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "big.js": "^7.0.1",
+    "chai": "^6.3.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "jquery": "^3.8.0",
+    "mocha": "^12.0.3",
+    "sinon": "^22.1.0",
+    "sinon-chai": "^4.0.1",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^39.0.1",
+    "v8-to-istanbul": "^9.3.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "files": [
+    "angular-number-input.js"
+  ],
+  "peerDependencies": {
+    "angular": "~1.8.3"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.31"
+    }
   }
 }

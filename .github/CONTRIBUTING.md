@@ -1,6 +1,35 @@
 # Contribution Guidelines
 <!-- markdownlint-disable required-headers -->
 
+## Development Environment
+
+Use Node.js 20.19+, 22.13+, or 24+. Install dependencies and run the validation
+suite with:
+
+````sh
+npm ci
+npx playwright install chromium
+npm run lint
+npm run format:check
+npm test
+````
+
+The test command runs browser-based unit tests with coverage in headless
+Chromium. To run only the linters:
+
+````sh
+npm run lint
+````
+
+## npm Releases
+
+Releases are for maintainers. Configure npm trusted publishing for this
+repository and the release workflow, then grant that workflow `id-token: write`
+so it can authenticate with GitHub Actions OIDC. Do not use a long-lived npm
+token in repository secrets. Review the
+[trusted publishing setup](../README.md#trusted-publishing) before configuring
+or running a release.
+
 ## Issues
 
 Found a bug? Got a question? Want some enhancement?<br>

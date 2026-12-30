@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Angular number input browser tests</title>
+    <link rel="stylesheet" href="/node_modules/mocha/mocha.css">
+</head>
+<body>
+    <div id="mocha"></div>
+    <script src="/node_modules/mocha/mocha.js"></script>
+    <script src="/node_modules/sinon/pkg/sinon.js"></script>
+    <script>
+        window.__mochaResults = undefined;
+    </script>
+    <script type="module">
+        import * as chai from '/node_modules/chai/index.js';
+        import sinonChai from '/node_modules/sinon-chai/lib/sinon-chai.js';
+
+        async function loadScript(source) {
+            await new Promise(function (resolve, reject) {
+                const script = document.createElement('script');
+
+                script.src = source;
+                script.onload = resolve;
+                script.onerror = function () {
+                    reject(new Error('Unable to load ' + source));
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        async function runTests() {
+            chai.use(sinonChai);
+            window.assert = chai.assert;
+            mocha.setup('bdd');
+
+            for (const source of [
+                '/node_modules/big.js/big.js',
+                '/node_modules/jquery/dist/jquery.js',
+                '/node_modules/angular/angular.js',
+                '/node_modules/angular-mocks/angular-mocks.js',
+                '/test/helpers/test-services.js',
+                '/angular-number-input.js',
+                '/test/spec/angular-number-input-spec.js'
+            ]) {
+                await loadScript(source);
+            }
+
+            const failures = [];
+
+            mocha.run()
+                .on('fail', function (test, error) {
+                    failures.push({
+                        title: test.fullTitle(),
+                        message: error.message
+                    });
+                })
+                .on('end', function () {
+                    window.__mochaResults = {
+                        failures,
+                        passes: this.stats.passes,
+                        tests: this.stats.tests
+                    };
+                });
+        }
+
+        runTests().catch(function (error) {
+            window.__mochaResults = {
+                failures: [{
+                    title: 'browser test harness',
+                    message: error.stack || error.message
+                }],
+                passes: 0,
+                tests: 0
+            };
+        });
+    </script>
+</body>
+</html>

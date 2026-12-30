@@ -1,5 +1,6 @@
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v3.0.0  | Modernize tooling, browser tests, CI and publishing; breaking: AngularJS is a peer dependency restricted to 1.8.3 and Node.js support is narrowed |
 | 2020-05-11  | v2.0.0  | Migrate to github actions, upgrade minimal node version and remove bower |
 | 2019-02-08  | v1.1.7  | Maintenance |
 | 2018-02-12  | v1.1.2  | Add support for step validations using big.js for more accurate calculations |

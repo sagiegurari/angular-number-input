@@ -8,6 +8,9 @@
 * [Demo](https://sagiegurari.github.io/angular-number-input/)
 * [Usage](#usage)
 * [Installation](#installation)
+* [Compatibility](#compatibility)
+* [Development](#development)
+* [Trusted Publishing](#trusted-publishing)
 * [API Documentation](docs/api.md)
 * [Contributing](.github/CONTRIBUTING.md)
 * [Release History](#history)
@@ -118,6 +121,49 @@ Run npm install in your project as follows:
 npm install --save angular-number-input
 ```
 
+## Compatibility
+
+The AngularJS peer dependency is restricted to the tested 1.8.3 release.
+This is an AngularJS 1.x directive, not a modern Angular component. AngularJS
+is end-of-life and has known unpatched security vulnerabilities; applications
+must assess those risks and consider a supported migration.
+
+Development and CI support Node.js 20.19+, 22.13+, and 24+.
+
+## Development
+
+Use Node.js 20, 22, or 24, then install dependencies and run the test suite:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run lint
+npm run format:check
+npm test
+```
+
+The test suite runs in headless Chromium and writes coverage to
+`coverage/lcov.info`. `npm audit` currently reports vulnerabilities in the
+end-of-life AngularJS dependency that have no upstream fix.
+Mocha's `glob` and `minimatch` dependencies are overridden to patched versions;
+the browser suite uses Mocha's browser bundle, not its Node CLI.
+
+## Trusted Publishing
+
+For maintainers configuring an npm release, use npm trusted publishing with
+GitHub Actions OIDC rather than a long-lived npm token:
+
+1. In npm package settings, configure this repository and `publish.yml` as a
+   trusted publisher before the first release.
+2. In that workflow, grant `id-token: write` and use a supported Node.js/npm
+   version. Authenticate with OIDC and publish from the package root; do not
+   store an npm access token in repository secrets.
+3. Keep the npm trusted-publisher workflow and package settings in sync, and
+   verify the published provenance on npm.
+
+This describes publisher setup only; it does not announce a release or change
+the package version.
+
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)
 
@@ -129,6 +175,7 @@ See [contributing guide](.github/CONTRIBUTING.md)
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v3.0.0  | Modernize tooling, browser tests, CI and publishing; breaking: AngularJS is a peer dependency restricted to 1.8.3 and Node.js support is narrowed |
 | 2020-05-11  | v2.0.0  | Migrate to github actions, upgrade minimal node version and remove bower |
 | 2019-02-08  | v1.1.7  | Maintenance |
 | 2018-02-12  | v1.1.2  | Add support for step validations using big.js for more accurate calculations |
