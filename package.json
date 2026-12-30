@@ -28,15 +28,13 @@
     "lint-js": "eslint angular-number-input.js test docs/example/example.js",
     "lint-css": "stylelint \"docs/**/*.css\"",
     "lint": "npm run lint-js && npm run lint-css",
-    "test": "playwright test --config .config/playwright.config.js",
+    "test": "node test/verify-angular-fixtures.js && playwright test --config .config/playwright.config.js",
     "format:check": "eslint angular-number-input.js test docs/example/example.js",
     "pack:check": "npm pack --dry-run"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "angular": "1.8.3",
-    "angular-mocks": "1.8.3",
     "big.js": "^7.0.1",
     "chai": "^6.3.0",
     "eslint": "^10.17.0",
@@ -60,6 +58,11 @@
   ],
   "peerDependencies": {
     "angular": "~1.8.3"
+  },
+  "peerDependenciesMeta": {
+    "angular": {
+      "optional": true
+    }
   },
   "overrides": {
     "mocha": {

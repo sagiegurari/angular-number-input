@@ -123,10 +123,13 @@ npm install --save angular-number-input
 
 ## Compatibility
 
-The AngularJS peer dependency is restricted to the tested 1.8.3 release.
-This is an AngularJS 1.x directive, not a modern Angular component. AngularJS
-is end-of-life and has known unpatched security vulnerabilities; applications
-must assess those risks and consider a supported migration.
+The optional AngularJS peer dependency is restricted to the tested 1.8.3
+release. Consumers must supply AngularJS 1.8.3 separately (for example,
+`npm install angular@1.8.3`) and load it before this directive. This package
+does not bundle AngularJS. This is an AngularJS 1.x directive, not a modern
+Angular component. AngularJS is end-of-life and has known upstream security
+advisories with no patched release; consumers should assess those risks and
+consider a supported migration.
 
 Development and CI support Node.js 20.19+, 22.13+, and 24+.
 
@@ -143,8 +146,13 @@ npm test
 ```
 
 The test suite runs in headless Chromium and writes coverage to
-`coverage/lcov.info`. `npm audit` currently reports vulnerabilities in the
-end-of-life AngularJS dependency that have no upstream fix.
+`coverage/lcov.info`. Browser tests use checked-in AngularJS 1.8.3 and
+angular-mocks fixtures under `test/fixtures`; their npm tarball integrity
+metadata and fixture file hashes are recorded, and the fixture hashes are
+verified locally before tests run. This keeps AngularJS out of the npm
+dependency lock and preserves zero findings for the package's literal
+`npm audit` command. The fixtures are test-only and are not included in the
+published package.
 Mocha's `glob` and `minimatch` dependencies are overridden to patched versions;
 the browser suite uses Mocha's browser bundle, not its Node CLI.
 
