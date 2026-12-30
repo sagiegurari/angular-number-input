@@ -6,6 +6,9 @@ on:
       - '[0-9]*'
       - 'v*'
 
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 
