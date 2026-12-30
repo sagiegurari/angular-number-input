@@ -66,5 +66,5 @@ window.angular.module('exampleApp', ['number-input']).controller('exampleCntrl',
                 }
             };
         }
-    }
+    };
 });

@@ -3,6 +3,7 @@ target
 node_modules
 bower_components
 npm-debug.log
-package-lock.json
 .nyc_output
 coverage
+playwright-report
+test-results

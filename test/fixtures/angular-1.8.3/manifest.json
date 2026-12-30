@@ -1,0 +1,18 @@
+{
+  "angular": {
+    "version": "1.8.3",
+    "npmIntegrity": "sha512-5qjkWIQQVsHj4Sb5TcEs4WZWpFeVFHXwxEBHUhrny41D8UrBAd6T/6nPPAsLngJCReIOqi95W3mxdveveutpZw==",
+    "file": "angular.min.js",
+    "sha256": "396dc1a03d6cc02e9c51a80246e0db53c5c8df9bd07287e3b51bce4a29dab355"
+  },
+  "angular-mocks": {
+    "version": "1.8.3",
+    "npmIntegrity": "sha512-vqsT6zwu80cZ8RY7qRQBZuy6Fq5X7/N5hkV9LzNT0c8b546rw4ErGK6muW1u2JnDKYa7+jJuaGM702bWir4HGw==",
+    "file": "angular-mocks.js",
+    "sha256": "0dfa5d383ddff1f0d4486118b53851a8b6a738b2928ec84eedb5fdc47d1e62f8"
+  },
+  "license": {
+    "file": "LICENSE.md",
+    "sha256": "f64ba8a51fa64d7f4616e88d0850eca2aa43c4ca73a798ff92f744012d0ff4df"
+  }
+}
