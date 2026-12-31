@@ -131,11 +131,11 @@ Angular component. AngularJS is end-of-life and has known upstream security
 advisories with no patched release; consumers should assess those risks and
 consider a supported migration.
 
-Development and CI support Node.js 20.19+, 22.13+, and 24+.
+Development and CI support Node.js >=22 (LTS)
 
 ## Development
 
-Use Node.js 20, 22, or 24, then install dependencies and run the test suite:
+Use Node.js >=22 (LTS)
 
 ```sh
 npm ci
